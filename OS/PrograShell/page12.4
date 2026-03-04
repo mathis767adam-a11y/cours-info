@@ -1,0 +1,39 @@
+#!/bin/bash
+
+
+
+# Créez un programme while.sh qui affiche tous les paramètres passés en argument, jusqu'à ce l'argument fin.
+
+# "$#"  veut dire le nombre de parametres que tu as encore
+
+
+
+
+# while [ "$#" -gt 0 ] && [ "$1" != "fin" ] ;do
+#	echo "$1"
+#	shift
+# done
+
+
+#Créez un programme until.sh, ayant la même spécification que le précédant.
+
+# until boucle tant que la condition est fausse  et s arrete quand elle devient vrai
+ 
+#until[ "$#" -eq 0 ] ||  [ "$1" = "fin" ]; do
+ #      echo "$1"
+  #     shift
+# done
+
+#Créez un programme while_until.sh qui affiche les arguments entre debut et fin.
+
+
+while [ "$#" -gt 0 ] && [ "$1" != "debut" ] ;do
+	shift
+done
+
+shift
+
+until [ "$#" -eq 0 ] ||  [ "$1" = "fin" ] ;do
+	echo "$1"
+	shift
+done

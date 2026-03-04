@@ -1,0 +1,8 @@
+1) somme de tab = 658
+somme de tab = 2757
+fin du programme 
+ coder  ~  langag
+ 2)oui
+ 3) car les parametres effectif on bien ete traiter et on valider la condition 
+ du if et la somme etant differenrte de -1
+ 4)

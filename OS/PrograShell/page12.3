@@ -1,0 +1,40 @@
+#Créez un programme condition1.sh, qui affiche le paramètre passé en argument,
+# et affiche un message d'erreur si aucun paramètre n'est passé en argument.
+# -gt grower than 
+
+
+#!/bin/bash
+
+
+#	if [ $# -gt 0 ]; then
+#	    echo "$2"
+#	else
+#	    echo "il ya rien";
+#	fi
+
+#Créez un programme sub.sh qui réalise la différence
+# entre deux paramètres passés en argument.
+# -ne = not equal
+
+
+	
+#	if [ $# -ne 2 ];then
+#		echo "il faut 2 arguments"
+#		echo "$0"
+#		exit 1
+#	fi
+#	echo $(($1 - $2));
+
+
+
+#Créez un programme test_contains.sh qui prend deux paramètre: le premier est un fichier, et le second un string s.
+#Le programme renvoie true si s est présent dans le contenu du fichier, false sinon.
+
+#	// pas fini
+
+	if [ $1 -eq $2 ];then
+		
+		echo "trouve"
+	else
+		echo "pas trouve"
+	fi

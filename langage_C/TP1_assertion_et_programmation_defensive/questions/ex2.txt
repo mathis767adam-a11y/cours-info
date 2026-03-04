@@ -1,0 +1,7 @@
+1)somme de tab = 658
+a.out: Ex2.c:8: sumUntil: Assertion `endIndice < N' failed.
+Abandon
+2)non une condition de assert etait fausse donc ils ne passent pas a la suite 
+3)cassert c en c++
+4)quand on a des conditions qui doivent etre respecte a 100%
+4B) quand nous pouvons avoir plusieures reponses possible 

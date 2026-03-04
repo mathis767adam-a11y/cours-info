@@ -1,0 +1,6 @@
+1) somme de tab = 658
+somme de tab = 2758
+fin du programme 
+b) oui
+c)N vaut 12 mais il peut aller que jusque 11 donc il prend une valeur aleatoire dans la memoire 
+D) mettre N a 11

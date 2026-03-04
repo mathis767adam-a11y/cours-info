@@ -1,0 +1,16 @@
+#!/bin/bash
+
+
+
+while getopts "a:b" opt; do
+    case "$opt" in
+        a)
+            echo "Option a avec $OPTARG";;
+        b)
+            echo "Option b";;
+        \?)
+            echo "Mauvaise option";;
+    esac
+done
+
+shift $((OPTIND-1))

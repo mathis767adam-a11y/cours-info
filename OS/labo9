@@ -1,0 +1,76 @@
+# Labo 09
+
+
+## Exercice 1
+
+1.  Déterminer le nombre d'utilisateurs ayant leur dossier personnel dans
+    `/home`
+
+2.  Déterminer le nom des utilisateurs ayant `/bin/false` comme programme
+    de connexion.
+
+    2) awk -F ':' '$7  == "/bin/false" { print $1 }' /etc/passwd
+
+
+
+3.  Récupérer l'UUID (et seulement l'UUDI) des disque présents dans
+    `/etc/fstab`.
+
+    sed -nE 's/^UUID=([0-9a-z-]+).+/\1/p' /etc/fstab
+
+
+    
+        # /etc/fstab: static file system information.
+        #
+        # Use 'blkid' to print the universally unique identifier for a
+        # device; this may be used with UUID= as a more robust way to name devices
+        # that works even if disks are added and removed. See fstab(5).
+        #
+        # <file system> <mount point>   <type>  <options>       <dump>  <pass>
+        # / was on /dev/sda1 during installation
+        UUID=aa7f43b5-c92d-4a59-91c8-7a3225b18126 /               ext4    errors=remount-ro 0       1
+        # swap was on /dev/sda5 during installation
+        UUID=2fd9dbe9-6d22-43b0-ab5e-9ef252a3004d none            swap    sw              0       0
+
+4.  Afficher toutes les lignes de `/etc/default/grub`:
+    1.  Celles commençant par `#`.
+    grep '#' /etc/default/grub
+    2.  Celles ne commençant pas par `#`
+    grep -v '#' /etc/default/grub
+
+
+## Exercice 2
+
+Considérez le texte en annexe `fsf.txt` contenant la page *about* de la
+[fsf.org](https://www.fsf.org/about/).
+
+1.  Récupérez les mots `Free` (avec et sans majuscule).
+   
+    grep -io "free" fsf.txt
+
+2.  Récupérez les mots qui sont entièrement en majuscule.
+
+    grep -Eo '(^[A-Z]+)$' fsf.txt      //ne fonctionne pas, la meilleure version que j'ai su trouve 
+
+
+    sed -E '/^[A-Z]+$/p' fsf.txt // aussi essayer ceci mais ne fonctionne pas 
+
+
+
+3.  Récupérez les mots se terminant par `ing`.
+    grep -Eo '([a-zA-Z]+ing)' fsf.txt
+
+
+4.  Récupérez les mots se terminant par `ly` ainsi que le prochain mot.
+
+    grep -Eo '([a-zA-Z]+ly )' fsf.txt     //pas trouve pour le prochain mot
+
+
+5.  Récupérez les mots qui possèdent un `x` ou `X`.
+
+         grep -ioE '[a-z]x[a-z]+' fsf.txt // je n ai pas trouve pour que ca matche si le x est a n'importe quel endroit 
+
+
+6.  Récupérez les mots entre parenthèses.
+
+        ?

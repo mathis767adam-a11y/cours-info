@@ -1,0 +1,5 @@
+1) matrix, initialise un tableau 2d grace a un compteur qui augmente chaque tour
+2) 9
+3)prend un matrice carre en parametre et lui affecte la valeur 0
+4)void init_numeric_order, sens lecture
+5)matrix

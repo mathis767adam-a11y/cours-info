@@ -1,0 +1,72 @@
+1.Match toutes les lignes commençant par a.
+
+        egrep -E '^a' ExRegu
+
+2. Match toutes les lignes ne contenant pas abc.
+
+        egrep -v 'abc' ExRegu
+
+
+
+
+3. Match toutes les lignes contenant les mots Math ou math.
+
+        egrep 'Math|math' ExRegu
+
+4. Match toutes les lignes contenant les mots Math ou math, précédé ou non d’un espace, et suivi par un
+signe de ponctuation, ou un espace.
+
+        egrep'[]?[Mm]ath[ [:punct:]]' ExRegu
+
+5. Match toutes les lignes, contenant le mot math, en ignorant les majuscules.
+
+        egrep '[Mm][Aa][Tt][Hh]' ExRegu
+        egrep -i 'math' ExRegu
+
+6. Macth toutes les lignes contenant math suivi de deux chiffres.
+        
+        egrep 'math[0-9]{2}' ExRegu
+
+7. Macth toutes les lignes contenant math suivi de deux chiffres, le deuxième étant optionnel et devant être
+différent de 0.
+
+        egrep 'math[0-9][1-9]?'
+8. Listez les lignes commençant ou se terminant par un ou plusieurs espaces.
+
+        egrep '^[]|[]$' ExRegu
+
+
+9. Supprimez les espaces du point précédent.
+
+        sed -E -e 's/^[ ]+//' -e 's/[ ]+$//' exRegu
+
+
+10. Dans un fichier, une erreur s’est produite: l’id des prof hXXXXXX a été remplacé par eXXXXXX, avec les
+numéros X inchangés. Modifiez les e en h.
+
+
+        sed -E 's/h([0-9]{6})/e\1/g' ExRegu
+
+11. Remplacez toutes les simples quotes ' par des doubles quotes ". Attention, parfois deux simples quotes
+ont été placée au lieu d’une double quote: '' au lieu de ".
+
+	sed "s/''/\"/g; s/'/\"/g" Exregu
+
+12. Considérons le fichier config.php de moodle:
+$CFG->behat_parallel_run = array (
+array (
+'dbtype' => 'mysqli',
+'dblibrary' => 'native',
+'dbhost' => 'localhost',
+'dbname' => 'moodletest',
+'dbuser' => 'moodle',
+'dbpass' => 'moodle',
+'behat_prefix' => 'mdl_',
+'wd_host' => 'http://127.0.0.1:4444/wd/hub',
+'behat_wwwroot' => 'http://127.0.0.1/moodle',
+'behat_dataroot' => '/home/example/bht_moodledata'
+),
+);
+(a) Supprimez les lignes 9 - 12.
+(b) Remplacer localhost par https://web.lib.hers.be/icampus
+(c) Remplacer 'dbname' par 'bdmoodle

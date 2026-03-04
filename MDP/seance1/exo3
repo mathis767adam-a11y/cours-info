@@ -1,0 +1,66 @@
+Type Date = structure
+    jour:texte
+    mois:texte
+    annee : texte
+    finstructure
+
+
+    programme principal
+
+    da:date
+    dat:date
+
+    ecrire("quel est le jour")
+    lire(da.jour)
+
+    ecrire("quel est le mois)
+    lire(da.mois)
+
+    ecrire("quel est la annee")
+    lire(da.annee)
+
+
+    ecrire("quel est le 2 eme jour")
+    lire(dat.jour)
+
+    ecrire("quel est le 2 eme mois)
+    lire(dat.mois)
+
+    ecrire("quel est la 2 eme annee")
+    lire(dat.annee)
+    meilleurDate:entier
+   
+    meilleurDate<-compareDates(da,dat)
+
+
+fonctions compareDates(da:date, dat:date):entier
+    trouve:entier
+    trouve <- -1
+     
+    si(da.annee>dat.annee)alors
+        trouve<-1
+        sinon si(da.annee<dat.annee)alors
+            trouve<--1
+            
+            sinon 
+                si(da.mois>dat.mois)alors
+                    trouve<-1
+                sinon si(da.mois<dat.mois)alors
+                    trouve<--1
+                    sinon 
+                        si(da.jour>dat.jour)alors
+                            trouve<-1
+                        sinon si(da.jour<dat.jour)alors
+                            trouve<--1
+                            sinon si(da.jour=dat.jour)alors
+                                trouve<-0
+                            finsi
+                        finsi
+                    finsi
+                finsi
+            finsi
+        finsi
+    finsi
+        retourner trouver
+    finfonctions
+                

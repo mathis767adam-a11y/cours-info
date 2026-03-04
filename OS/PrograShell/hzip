@@ -1,0 +1,22 @@
+#!/bin/bash
+
+help=$(cat <<EOF
+USAGE: hzip -l file.zip
+       hzip -a NAME file.zip
+
+-l --list  Liste le contenu du fichier zip sans l'extraire.
+-a NAME    Décompresse l'archive dans un nouveau dossier
+           nommé NAME
+
+case "$1" in
+    -l|--list)
+        if [[ -z $2 ]]; then
+            2>&1 echo "$help"
+            exit 1
+        else
+            echo "Liste du contenu de l'archive $2"
+        fi;;
+    *)
+        2>&1 echo "$help"
+        exit 1;;
+esac

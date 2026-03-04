@@ -1,0 +1,63 @@
+Type point = structure
+    x:entier
+    y:entier
+    finstructutre
+
+Type Rectangle = structure
+    gauche :point
+    droit:point 
+    finstructutre
+
+    programme principal
+
+    rect : Rectangle
+    rect2 : Rectangle
+    
+
+    ecrire("quel est votre point x")
+    lire(rect.gauche.x)
+
+     ecrire("quel est votre point x")
+    lire(rect.gauche.y)
+
+    ecrire("quel est votre point x")
+    lire(rect.droite.x)
+
+     ecrire("quel est votre point x")
+    lire(rect.droite.y)
+
+//---------------------------------------------------
+     ecrire("quel est votre point x")
+    lire(rect2.gauche.x)
+
+     ecrire("quel est votre point x")
+    lire(rect2.gauche.y)
+
+
+      ecrire("quel est votre point x")
+    lire(rect2.droite.x)
+
+     ecrire("quel est votre point x")
+    lire(rect2.droite.y)
+    boolean ok<-faux
+
+    ok<-Dedans(rect,rect2)
+
+    si(ok=vrai)alors    
+        ecrire("c est good")
+    sinon si(rect.gauche.x = rect2.gauche.x && rect.droite.x = rect2.droite.x && rect.gauche.y = rect2.gauche.y && rect.droite.y = rect2.droite.y) alors
+        ecrire("egaux")
+    sinon   
+        ecrire("pas inclu")
+    finsi
+
+    fonctions Dedans(rect:Rectangle , rect2:Rectangle):boolean
+    boolean ok<-false
+        si(rect.gauche.x >= rect2.gauche.x && rect.droite.x >= rect2.droite.x && rect.gauche.y >= rect2.gauche.y && rect.droite.y>=rect2.droite.y) alors
+            ok=vrai
+        finsi
+        retourner ok
+        finfonction
+
+
+
